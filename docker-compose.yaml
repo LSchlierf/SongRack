@@ -3,12 +3,13 @@ name:
 
 services:
   songrack:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
     container_name: songrack
-    volumes:
-      - ./setlist-back:/setlist-back
-      - ./setlist-front:/setlist-front
     restart: unless-stopped
+    env_file:
+      - .env
   
   http-proxy:
     image: 'jc21/nginx-proxy-manager:latest'

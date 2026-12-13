@@ -1,0 +1,17 @@
+FROM node:24-bookworm AS build
+
+COPY . /setlist
+
+WORKDIR /setlist/setlist-front
+
+RUN npm -y i
+RUN npm run build
+
+WORKDIR /setlist/setlist-back
+RUN npm -y i
+RUN npm i -g -y ts-node
+
+ENV KEY=""
+ENV DBURL="dumbass"
+
+ENTRYPOINT [ "ts-node", "index.ts" ]

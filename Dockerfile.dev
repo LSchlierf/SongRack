@@ -1,6 +1,6 @@
 FROM node:24-bookworm
 
-COPY ./.start.sh /start.sh
+COPY ./start.dev.sh /start.sh
 
 RUN npm i -g nodemon ts-node
 
